@@ -1736,7 +1736,7 @@ class PlayerEventHandler implements Listener
             {
                 if (playerData == null) playerData = this.dataStore.getPlayerData(player.getUniqueId());
                 Claim claim = this.dataStore.getClaimAt(clickedBlock.getLocation(), false, playerData.lastClaim);
-                if (claim != null)
+                if (claim != null && !claim.isAdminClaim()) // survival.rocks -- allow boats in admin claims
                 {
                     Supplier<String> reason = claim.checkPermission(player, ClaimPermission.Inventory, event);
                     if (reason != null)
@@ -1760,7 +1760,7 @@ class PlayerEventHandler implements Listener
             {
                 if (playerData == null) playerData = this.dataStore.getPlayerData(player.getUniqueId());
                 Claim claim = this.dataStore.getClaimAt(clickedBlock.getLocation(), false, playerData.lastClaim);
-                if (claim != null)
+                if (claim != null && !claim.isAdminClaim()) // survival.rocks -- allow minecarts in admin claims
                 {
                     Supplier<String> reason = claim.checkPermission(player, ClaimPermission.Inventory, event);
                     if (reason != null)
