@@ -896,7 +896,7 @@ public class EntityDamageHandler implements Listener
             return message;
         };
         Supplier<String> noContainersReason = claim.checkPermission(attacker, ClaimPermission.Inventory, event, override);
-        if (noContainersReason != null)
+        if (noContainersReason != null && !claim.isAdminClaim()) // survival.rocks -- allow vehicles in admin claims
         {
             event.setCancelled(true);
             preventInfiniteBounce(arrow, event.getVehicle());
